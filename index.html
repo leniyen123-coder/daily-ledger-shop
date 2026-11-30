@@ -440,6 +440,49 @@ body.side .mtool{gap:8px 12px}
   .cat-btn svg{width:34px;height:34px}
   .ok-btn{height:46px}
 }
+/* 手機直式：維持原本排版，只把記帳欄位縮小，依螢幕高度伸縮 */
+body.phone .app{gap:8px;padding-bottom:max(12px, env(safe-area-inset-bottom))}
+body.phone .mtool{gap:6px 10px}
+body.phone .mtool .btns{gap:8px;width:100%;justify-content:space-between}
+body.phone .rbtn,body.phone #btnCust,body.phone #btnCart,body.phone #btnRec,body.phone #btnPay{width:min(62px, 20vw, 8.6vh);height:min(62px, 20vw, 8.6vh);font-size:13px}
+body.phone .rbtn svg{width:16px;height:16px}
+body.phone .hud{flex:1 1 100%;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px}
+body.phone .hud .date{font-size:20px}
+body.phone .hud .date span{font-size:13px;margin-left:4px}
+body.phone .hud .today{margin-top:0;font-size:13px;text-align:right}
+body.phone .hud .today b{font-size:15px}
+body.phone .hud .row{grid-column:1/-1;margin-top:4px;gap:6px}
+body.phone .chip{height:26px;padding:0 10px;font-size:12px}
+body.phone .order{padding:clamp(10px, 1.8vh, 18px) 14px;border-radius:22px}
+body.phone .order h2{font-size:18px;margin-bottom:clamp(4px, 1vh, 10px)}
+body.phone .field{grid-template-columns:44px 1fr;gap:8px;margin-bottom:clamp(5px, 1vh, 10px)}
+body.phone .field>label,body.phone .field>.lbl{font-size:16px}
+body.phone .field input{height:clamp(34px, 5.4vh, 44px);border-radius:12px}
+body.phone .cat-grid{gap:clamp(4px, .8vh, 8px)}
+body.phone .cat-btn{padding:clamp(1px, .4vh, 4px) 2px clamp(2px, .6vh, 6px);border-radius:14px;font-size:12px}
+body.phone .cat-btn svg{width:clamp(26px, 5vh, 46px);height:clamp(26px, 5vh, 46px)}
+body.phone .ok-row{margin-top:clamp(2px, .6vh, 6px)}
+body.phone .ok-btn{height:clamp(40px, 6vh, 52px);font-size:19px}
+body.phone .msg{margin-top:0;min-height:0}
+body.phone .msg:empty{display:none}
+@media (max-height:720px){
+  body.phone .order h2{display:none}
+  body.phone .cat-btn svg{width:clamp(26px, 4.4vh, 40px);height:clamp(26px, 4.4vh, 40px)}
+  body.phone .app{gap:6px}
+  body.phone .order{padding:10px 14px}
+  body.phone .field{margin-bottom:5px}
+  body.phone .field input{height:34px}
+  body.phone .ok-btn{height:40px}
+  body.phone .ok-row{margin-top:2px}
+}
+@media (max-height:600px){
+  body.phone .field:nth-of-type(2){display:block}
+  body.phone .field:nth-of-type(2)>.lbl{display:none}
+  body.phone .cat-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+  body.phone .cat-btn{font-size:10px;border-radius:10px}
+  body.phone .cat-btn svg{width:min(30px, 7.6vw);height:min(30px, 7.6vw)}
+  body.phone .rbtn,body.phone #btnCust,body.phone #btnCart,body.phone #btnRec,body.phone #btnPay{font-size:11px;letter-spacing:0}
+}
 @media (hover:none){
   .hot:hover{filter:none}
   .rbtn:hover{transform:none}
@@ -1188,7 +1231,9 @@ function fit(){
   side = compact && vw > vh && vw >= 600;
   document.body.classList.toggle('compact', compact);
   document.body.classList.toggle('side', side);
-  const slot = $('#mobileSlot'), mt = $('#mtool'), btns = $('#mtoolBtns');
+  const phone = compact && !side && vw <= 600;
+  document.body.classList.toggle('phone', phone);
+    const slot = $('#mobileSlot'), mt = $('#mtool'), btns = $('#mtoolBtns');
   if (compact){
     if (order.parentElement !== slot) slot.appendChild(order);
     if (hud.parentElement !== mt){ BTN_IDS.forEach(id => btns.appendChild($(id))); mt.appendChild(hud); }
