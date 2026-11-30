@@ -323,6 +323,13 @@ button.chip{cursor:pointer}
 .opt.locked .sw{filter:grayscale(.5) brightness(.95)}
 .opt.confirm{border-color:var(--sun);background:#FFF8E1}
 .opt.cant{animation:shake .4s}
+.opt .nw{position:absolute;top:-6px;right:-4px;background:#F0614F;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:3px 6px;border-radius:999px;letter-spacing:.5px;box-shadow:0 2px 6px -2px rgba(0,0,0,.35)}
+.bulb{animation:twinkle 1.2s ease-in-out infinite}
+.bulb:nth-child(2n){animation-delay:.6s}
+.bulb:nth-child(3n){animation-delay:.3s}
+@keyframes twinkle{50%{opacity:.35}}
+.rnose{animation:twinkle 1.6s ease-in-out infinite}
+.cyber-led{animation:twinkle 1s steps(2) infinite}
 .name-row{display:flex;gap:8px}
 .name-row input{flex:1;height:42px;border-radius:14px;border:2px solid #E1E6EF;padding:0 12px;font-size:16px}
 .name-row input:focus{outline:none;border-color:var(--lilac)}
@@ -495,6 +502,16 @@ body.side .mtool{gap:8px 12px}
     <pattern id="pat-win" width="8" height="10" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="3" height="4" fill="#fff" opacity=".65"/></pattern>
     <pattern id="pat-winlit" width="8" height="10" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="3" height="4" fill="#FFD66B" opacity=".9"/></pattern>
     <filter id="neon" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <!-- 店員新造型：特殊膚色、髮色與聖誕配飾 -->
+    <linearGradient id="sk-cyber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F8FF"/><stop offset=".28" stop-color="#9DAAC2"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset=".62" stop-color="#6F7C98"/><stop offset=".8" stop-color="#C8D4E8"/><stop offset="1" stop-color="#7C89A6"/></linearGradient>
+    <linearGradient id="sk-rose" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE8DD"/><stop offset=".3" stop-color="#D9998A"/><stop offset=".5" stop-color="#FFF1EA"/><stop offset=".72" stop-color="#B4705F"/><stop offset="1" stop-color="#E7B3A3"/></linearGradient>
+    <linearGradient id="sk-holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6F7FF"/><stop offset=".35" stop-color="#C9A8FF"/><stop offset=".65" stop-color="#FFA3E1"/><stop offset="1" stop-color="#FFF2A8"/></linearGradient>
+    <linearGradient id="hc-aurora" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BF2C6"/><stop offset=".5" stop-color="#5A8DF0"/><stop offset="1" stop-color="#B26BF0"/></linearGradient>
+    <linearGradient id="hc-xmas" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#E0434E"/><stop offset=".45" stop-color="#D8333F"/><stop offset=".62" stop-color="#3FA266"/><stop offset="1" stop-color="#1F6E44"/></linearGradient>
+    <linearGradient id="hc-neon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22E6FF"/><stop offset="1" stop-color="#FF3FB4"/></linearGradient>
+    <linearGradient id="hc-sunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD15C"/><stop offset=".5" stop-color="#FF7A59"/><stop offset="1" stop-color="#C2417A"/></linearGradient>
+    <linearGradient id="g-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF1F5"/><stop offset=".3" stop-color="#A3ACB8"/><stop offset=".48" stop-color="#F7F9FB"/><stop offset=".72" stop-color="#737C89"/><stop offset="1" stop-color="#C3CAD3"/></linearGradient>
+    <linearGradient id="g-knit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0614F"/><stop offset="1" stop-color="#B8323A"/></linearGradient>
   </defs>
 
   <!-- 餐食 -->
@@ -977,11 +994,28 @@ const THEMES = [
   {id:'night', name:'夜市小攤', cost:60,  wall:'#2B2F55', wain:'#E8493D', side:'#22264A', ceil:'#1A1D3B', floor:'#3A3550', ctop:'#F7E7C9', cfront:'#C8323C', cstripe:'#FFC94D', shelf:'#7A4433', trim:'#FFC94D', sign:'#C8323C', signText:'#FFE9A8', lamp:'#F0614F', pat:'pat-dots', view:'night', goods:'snacks', extra:'lanterns'},
   {id:'space', name:'太空站',   cost:120, wall:'#DCE3F0', wain:'#5B6B8C', side:'#C5CEDE', ceil:'#AAB6CB', floor:'#97A3BA', ctop:'#EEF2F8', cfront:'#4C5A78', cstripe:'#6FE3FF', shelf:'#7D8AA6', trim:'#4C5A78', sign:'#1D2440', signText:'#6FE3FF', lamp:'#8E7CF0', pat:'pat-grid', view:'space', goods:'capsules', extra:'lights'},
 ];
-const SKINS  = [{id:'s1',name:'奶油',c:'#FFE0C7',cost:0},{id:'s2',name:'蜜桃',c:'#F5C6A2',cost:0},{id:'s3',name:'焦糖',c:'#D49C76',cost:0},{id:'s4',name:'可可',c:'#A26845',cost:0}];
-const HAIRS  = [{id:'short',name:'短髮',cost:0},{id:'bob',name:'鮑伯頭',cost:0},{id:'bun',name:'丸子頭',cost:20},{id:'spiky',name:'刺刺頭',cost:20},{id:'twin',name:'雙馬尾',cost:40}];
-const HAIRC  = [{id:'black',name:'墨黑',c:'#2E2C38',cost:0},{id:'brown',name:'可可',c:'#7A4A2B',cost:0},{id:'pink',name:'草莓',c:'#FF8FB1',cost:15},{id:'blue',name:'海鹽',c:'#5A8DF0',cost:15},{id:'gold',name:'蜂蜜',c:'#F2C14E',cost:15},{id:'silver',name:'銀白',c:'#D8DEE9',cost:25}];
+// 新項目一律加在後面、id 不重複，舊玩家的存檔（owned 的 "種類:id"）就會完全保留
+const SKINS  = [{id:'s1',name:'奶油',c:'#FFE0C7',cost:0},{id:'s2',name:'蜜桃',c:'#F5C6A2',cost:0},{id:'s3',name:'焦糖',c:'#D49C76',cost:0},{id:'s4',name:'可可',c:'#A26845',cost:0},
+  {id:'alien',name:'外星綠',c:'#8FE07C',cost:25,nw:1},
+  {id:'elf',name:'精靈藍',c:'#86B9F7',cost:25,nw:1,fx:'freckle'},
+  {id:'snow',name:'雪人',c:'#F6FAFF',cost:40,nw:1,fx:'carrot'},
+  {id:'cyber',name:'賽博鉻銀',c:'url(#sk-cyber)',css:'linear-gradient(135deg,#F4F8FF,#9DAAC2 28%,#fff 45%,#6F7C98 62%,#C8D4E8 80%,#7C89A6)',cost:70,nw:1},
+  {id:'rose',name:'玫瑰金機甲',c:'url(#sk-rose)',css:'linear-gradient(135deg,#FFE8DD,#D9998A 30%,#FFF1EA 50%,#B4705F 72%,#E7B3A3)',cost:70,nw:1},
+  {id:'holo',name:'全息霓虹',c:'url(#sk-holo)',css:'linear-gradient(135deg,#A6F7FF,#C9A8FF 35%,#FFA3E1 65%,#FFF2A8)',cost:90,nw:1,fx:'sparkle'}];
+const HAIRS  = [{id:'short',name:'短髮',cost:0},{id:'bob',name:'鮑伯頭',cost:0},{id:'bun',name:'丸子頭',cost:20},{id:'spiky',name:'刺刺頭',cost:20},{id:'twin',name:'雙馬尾',cost:40},
+  {id:'bald',name:'光頭',cost:20,nw:1},{id:'buzz',name:'平頭',cost:15,nw:1},{id:'slick',name:'油頭',cost:25,nw:1},{id:'crop',name:'韓系碎蓋',cost:30,nw:1},{id:'pomp',name:'飛機頭',cost:35,nw:1},{id:'long',name:'長直髮',cost:30,nw:1},{id:'wavy',name:'波浪捲',cost:35,nw:1},{id:'afro',name:'爆炸頭',cost:40,nw:1}];
+const HAIRC  = [{id:'black',name:'墨黑',c:'#2E2C38',cost:0},{id:'brown',name:'可可',c:'#7A4A2B',cost:0},{id:'pink',name:'草莓',c:'#FF8FB1',cost:15},{id:'blue',name:'海鹽',c:'#5A8DF0',cost:15},{id:'gold',name:'蜂蜜',c:'#F2C14E',cost:15},{id:'silver',name:'銀白',c:'#D8DEE9',cost:25},
+  {id:'mint',name:'薄荷',c:'#6FDDBE',cost:15,nw:1},{id:'lav',name:'薰衣草',c:'#B79CF2',cost:15,nw:1},
+  {id:'sunset',name:'夕陽漸層',c:'url(#hc-sunset)',css:'linear-gradient(180deg,#FFD15C,#FF7A59 50%,#C2417A)',cost:40,nw:1},
+  {id:'aurora',name:'極光',c:'url(#hc-aurora)',css:'linear-gradient(135deg,#5BF2C6,#5A8DF0 50%,#B26BF0)',cost:45,nw:1},
+  {id:'neon',name:'賽博霓虹',c:'url(#hc-neon)',css:'linear-gradient(90deg,#22E6FF,#FF3FB4)',cost:50,nw:1},
+  {id:'xmas',name:'聖誕紅綠',c:'url(#hc-xmas)',css:'linear-gradient(160deg,#E0434E,#D8333F 42%,#3FA266 62%,#1F6E44)',cost:40,nw:1}];
 const SHIRTS = [{id:'mint',name:'薄荷',c:'#2FB8A6',cost:0},{id:'blue',name:'天藍',c:'#4C7DF0',cost:0},{id:'red',name:'番茄',c:'#F0614F',cost:0},{id:'sun',name:'奶油黃',c:'#FFC94D',cost:0},{id:'lilac',name:'丁香紫',c:'#8E7CF0',cost:15},{id:'ink',name:'夜墨',c:'#353A55',cost:25}];
-const ACCS   = [{id:'none',name:'無',cost:0},{id:'glasses',name:'圓眼鏡',cost:15},{id:'bow',name:'蝴蝶結',cost:20},{id:'cap',name:'鴨舌帽',cost:25},{id:'phones',name:'耳機',cost:35},{id:'crown',name:'皇冠',cost:100}];
+const ACCS   = [{id:'none',name:'無',cost:0},{id:'glasses',name:'圓眼鏡',cost:15},{id:'bow',name:'蝴蝶結',cost:20},{id:'cap',name:'鴨舌帽',cost:25},{id:'phones',name:'耳機',cost:35},{id:'crown',name:'皇冠',cost:100},
+  {id:'stache',name:'紳士鬍子',cost:15,nw:1},{id:'flower',name:'小花髮夾',cost:15,nw:1},{id:'doom',name:'面具',cost:520,nw:1,vb:'-72 86 144 160'},
+  {id:'rudolph',name:'麋鹿紅鼻',cost:15,nw:1,xmas:1},{id:'bell',name:'鈴鐺髮夾',cost:20,nw:1,xmas:1},
+  {id:'muffs',name:'毛球耳罩',cost:25,nw:1,xmas:1},{id:'antlers',name:'麋鹿角',cost:25,nw:1,xmas:1,vb:1},{id:'cookie',name:'薑餅人耳環',cost:25,nw:1,xmas:1},
+  {id:'scarf',name:'針織圍巾',cost:25,nw:1,xmas:1,vb:'-70 110 140 150'},{id:'lights',name:'聖誕燈串',cost:30,nw:1,xmas:1},{id:'beanie',name:'毛線帽',cost:30,nw:1,xmas:1,vb:1}];
 const byId = (arr, id) => arr.find(x => x.id === id) || arr[0];
 
 function defaultState(){ return { v:1, points:30, owned:[], theme:'conv', storeName:'天天記帳舖', clerkName:'小樂', catName:'薇薇', look:{skin:'s1', hair:'bob', hairColor:'brown', shirt:'mint', acc:'none'}, muted:false, welcomed:false, cart:[] }; }
@@ -1253,9 +1287,19 @@ const HP = {
   spiky:  'M-46 168 Q-52 132 -40 122 L-46 100 L-24 112 L-20 88 L-4 106 L4 84 L14 106 L30 90 L28 114 L48 104 L42 126 Q52 142 46 168 Q40 148 26 140 Q12 150 -6 140 Q-24 152 -34 142 Q-42 152 -46 168Z',
   twinL:  'M-40 148 Q-80 168 -72 232 Q-68 254 -56 240 Q-60 202 -34 176Z',
   twinR:  'M40 148 Q80 168 72 232 Q68 254 56 240 Q60 202 34 176Z',
+  longBack:'M-52 160 Q-58 104 0 104 Q58 104 52 160 L58 262 Q42 272 30 258 L-30 258 Q-42 272 -58 262Z',
+  buzz:   'M-45 164 Q-48 116 0 114 Q48 116 45 164 Q44 142 32 134 Q0 126 -32 134 Q-44 142 -45 164Z',
+  slick:  'M-46 160 Q-50 108 0 104 Q50 108 46 160 Q44 138 32 130 Q0 122 -32 130 Q-44 138 -46 160Z',
+  crop:   'M-47 168 Q-52 108 0 106 Q52 108 47 168 Q46 152 41 146 L35 152 L28 144 L20 151 L12 143 L4 150 L-4 143 L-12 150 L-20 143 L-28 150 L-36 144 L-42 151 Q-46 156 -47 168Z',
+  pomp:   'M-46 162 Q-50 122 -32 114 Q-28 94 -2 88 Q30 84 44 102 Q36 104 40 114 Q50 126 46 162 Q44 142 30 134 Q0 128 -30 134 Q-44 142 -46 162Z',
+  wavyBack:'M-50 160 Q-56 106 0 104 Q56 106 50 160 Q62 176 52 192 Q62 206 52 220 Q42 230 34 216 L-34 216 Q-42 230 -52 220 Q-62 206 -52 192 Q-62 176 -50 160Z',
+  wavy:   'M-47 172 Q-52 108 0 106 Q52 108 47 172 Q46 156 38 150 Q30 158 22 146 Q12 156 2 144 Q-8 154 -18 144 Q-28 156 -36 148 Q-44 156 -47 172Z',
+  part:   'M-48 176 Q-54 106 0 106 Q54 106 48 176 Q44 140 3 122 Q-40 140 -48 176Z',
 };
+function curls(n, r, y0, rad, a0, a1){ let o=''; for (let i=0;i<n;i++){ const a=(a0+(a1-a0)*i/(n-1))*Math.PI/180; o+=`<circle cx="${(rad*Math.cos(a)).toFixed(1)}" cy="${(y0+rad*Math.sin(a)).toFixed(1)}" r="${r}"/>`; } return o; }
 function headParts(look){
   const skin = byId(SKINS, look.skin).c, hair = byId(HAIRC, look.hairColor).c;
+  const sk = byId(SKINS, look.skin);
   let back = '', front = '';
   const shine = `<path d="M-28 126 Q-8 116 16 120" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>`;
   switch (look.hair){
@@ -1263,9 +1307,17 @@ function headParts(look){
     case 'bun':   back = `<circle cx="0" cy="104" r="21" fill="${hair}"/><circle cx="0" cy="104" r="21" fill="url(#g-sphere)"/>`; front = `<path d="${HP.short}" fill="${hair}"/><rect x="-14" y="118" width="28" height="6" rx="3" fill="#F0614F"/>`; break;
     case 'spiky': front = `<path d="${HP.spiky}" fill="${hair}"/>`; break;
     case 'twin':  back = `<path d="${HP.twinL}" fill="${hair}"/><path d="${HP.twinR}" fill="${hair}"/><path d="${HP.twinL}" fill="url(#g-cyl)" opacity=".5"/><path d="${HP.twinR}" fill="url(#g-cyl)" opacity=".5"/>`; front = `<path d="${HP.fringe}" fill="${hair}"/><circle cx="-42" cy="152" r="6" fill="#FF8FB1"/><circle cx="42" cy="152" r="6" fill="#FF8FB1"/>`; break;
+    case 'long':  back = `<path d="${HP.longBack}" fill="${hair}"/><path d="${HP.longBack}" fill="url(#g-cyl)" opacity=".6"/>`; front = `<path d="${HP.part}" fill="${hair}"/>`; break;
+    case 'wavy':  back = `<path d="${HP.wavyBack}" fill="${hair}"/><path d="${HP.wavyBack}" fill="url(#g-cyl)" opacity=".6"/><path d="M-54 180 Q-48 188 -54 198 Q-48 206 -54 214 M54 180 Q48 188 54 198 Q48 206 54 214" stroke="#fff" stroke-opacity=".25" stroke-width="2.5" fill="none" stroke-linecap="round"/>`; front = `<path d="${HP.wavy}" fill="${hair}"/>`; break;
+    case 'bald':  front = `<ellipse cx="-14" cy="132" rx="14" ry="6" fill="#fff" opacity=".35" transform="rotate(-18 -14 132)"/>`; break;
+    case 'buzz':  front = `<path d="${HP.buzz}" fill="${hair}"/><path d="${HP.buzz}" fill="url(#pat-dots)" opacity=".5"/>`; break;
+    case 'slick': front = `<path d="${HP.slick}" fill="${hair}"/><path d="M-32 128 Q-12 110 22 114 M-22 127 Q2 114 34 122 M-10 126 Q14 118 40 132" stroke="#fff" stroke-opacity=".28" stroke-width="2.4" fill="none" stroke-linecap="round"/>`; break;
+    case 'crop':  front = `<path d="${HP.crop}" fill="${hair}"/>`; break;
+    case 'pomp':  front = `<path d="${HP.pomp}" fill="${hair}"/><path d="${HP.pomp}" fill="url(#g-sphere)" opacity=".7"/><path d="M-24 112 Q-6 96 22 98" stroke="#fff" stroke-opacity=".3" stroke-width="3" fill="none" stroke-linecap="round"/>`; break;
+    case 'afro':  back = `<g fill="${hair}"><circle cx="0" cy="120" r="42"/><circle cx="-40" cy="132" r="30"/><circle cx="40" cy="132" r="30"/><circle cx="-52" cy="164" r="24"/><circle cx="52" cy="164" r="24"/><circle cx="-24" cy="102" r="28"/><circle cx="24" cy="102" r="28"/></g><circle cx="0" cy="130" r="64" fill="url(#g-sphere)" opacity=".7"/>`; front = `<g fill="${hair}">${curls(7, 11, 152, 40, 200, 340)}</g>`; break;
     default:      front = `<path d="${HP.short}" fill="${hair}"/>`;
   }
-  front += shine;
+  if (look.hair !== 'bald') front += shine;
   let acc = '';
   switch (look.acc){
     case 'glasses': acc = `<g fill="#fff" fill-opacity=".18" stroke="#2A2F45" stroke-width="3"><circle cx="-16" cy="168" r="11"/><circle cx="16" cy="168" r="11"/></g><path d="M-5 167 Q0 164 5 167 M-27 166 L-42 162 M27 166 L42 162" stroke="#2A2F45" stroke-width="3" fill="none" stroke-linecap="round"/>`; break;
@@ -1273,17 +1325,44 @@ function headParts(look){
     case 'cap': acc = `<path d="M-48 142 Q-46 102 0 100 Q46 102 48 142 Z" fill="#F0614F"/><path d="M-48 142 Q-46 102 0 100 Q46 102 48 142 Z" fill="url(#g-sphere)"/><path d="M-6 140 Q36 128 78 146 Q44 156 -6 148Z" fill="#C9473A"/><circle cx="0" cy="101" r="4" fill="#C9473A"/><text x="0" y="132" text-anchor="middle" font-size="16" fill="#fff" font-family="Huninn, sans-serif">記</text>`; break;
     case 'phones': acc = `<path d="M-50 164 Q-52 100 0 98 Q52 100 50 164" fill="none" stroke="#3A3F52" stroke-width="8" stroke-linecap="round"/><rect x="-62" y="148" width="18" height="32" rx="8" fill="#2FB8A6"/><rect x="44" y="148" width="18" height="32" rx="8" fill="#2FB8A6"/><rect x="-62" y="148" width="18" height="32" rx="8" fill="url(#g-cyl)"/><rect x="44" y="148" width="18" height="32" rx="8" fill="url(#g-cyl)"/>`; break;
     case 'crown': acc = `<path d="M-26 118 L-31 90 L-14 104 L0 84 L14 104 L31 90 L26 118 Z" fill="url(#g-gold)" stroke="#C99A00" stroke-width="1.5"/><circle cx="0" cy="108" r="4" fill="#F0614F"/><circle cx="-16" cy="111" r="3" fill="#4C7DF0"/><circle cx="16" cy="111" r="3" fill="#2FB8A6"/>`; break;
+    case 'stache': acc = `<path d="M0 181 Q-8 176 -16 180 Q-24 186 -30 178 Q-28 190 -16 190 Q-6 190 0 184 Q6 190 16 190 Q28 190 30 178 Q24 186 16 180 Q8 176 0 181Z" fill="#3A2A22"/>`; break;
+    case 'flower': acc = `<g transform="translate(-32 124)">${[0,72,144,216,288].map(a => `<ellipse cx="0" cy="-7" rx="5.5" ry="7.5" fill="#FFFFFF" stroke="#E3E6EE" stroke-width="1" transform="rotate(${a})"/>`).join('')}<circle r="5.5" fill="#FFC93C"/><circle r="5.5" fill="url(#g-sphere)"/></g>`; break;
+    case 'doom': { const O = 'M0 96 Q50 110 51 156 L50 178 Q44 188 27 192 L27 238 L13 238 L13 192 L10 188 L-10 188 L-13 192 L-13 238 L-27 238 L-27 192 Q-44 188 -50 178 L-51 156 Q-50 110 0 96Z';
+      acc = `<g stroke="#2E3440" stroke-width="2" stroke-linejoin="round">
+      <path d="M-58 166 L-68 162 L-58 158Z M58 166 L68 162 L58 158Z" fill="#8D96A3"/>
+      <circle cx="-51" cy="164" r="10" fill="url(#g-steel)"/><circle cx="51" cy="164" r="10" fill="url(#g-steel)"/>
+      <path fill-rule="evenodd" fill="url(#g-steel)" d="${O} M-32 170 a14 10.5 0 1 0 28 0 a14 10.5 0 1 0 -28 0Z M4 170 a14 10.5 0 1 0 28 0 a14 10.5 0 1 0 -28 0Z"/>
+      <path d="${O}" fill="url(#g-sphere)" stroke="none" opacity=".45"/>
+      <path d="M-50 160 Q-51 139 -30 137 Q-12 136 -2 149 L0 151 L2 149 Q12 136 30 137 Q51 139 50 160 Q42 152 30 153 Q15 154 4 161 L0 163 L-4 161 Q-15 154 -30 153 Q-42 152 -50 160Z" fill="url(#g-steel)"/>
+      <path d="M-7 159 L7 159 L11 181 L0 187 L-11 181Z" fill="url(#g-steel)"/>
+      <path d="M-27 196 L-13 196 M27 196 L13 196" fill="none" stroke-width="1.6" stroke-opacity=".75"/>
+    </g><path d="M0 139 L5.5 145 L0 151 L-5.5 145Z" fill="#E8252F" stroke="#7A1A1A" stroke-width="1"/><path d="M-1.5 141 L1.5 143" stroke="#fff" stroke-width="1.2" opacity=".8"/>
+    <path d="M-30 122 Q-12 106 12 108 M-42 147 Q-32 140 -18 141 M42 147 Q32 140 18 141 M-3 163 L-4 178" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-22 200 L-22 232 M18 200 L18 232" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>`; } break;
+    case 'bell': { const bl = (x,r) => `<g transform="translate(${x} 128) rotate(${r})"><path d="M-7 4 Q-8 -8 0 -9 Q8 -8 7 4 L9 7 L-9 7Z" fill="url(#g-gold)" stroke="#C99A00" stroke-width="1"/><circle cy="8.5" r="2.4" fill="#B88600"/></g>`; acc = `${bl(24,-14)}${bl(40,12)}<g transform="translate(32 118)"><path d="M0 0 L-11 -7 Q-14 0 -11 7Z M0 0 L11 -7 Q14 0 11 7Z" fill="#E8252F"/><circle r="3.4" fill="#B71F2E"/></g>`; } break;
+    case 'muffs': acc = `<path d="M-46 166 Q-50 102 0 100 Q50 102 46 166" fill="none" stroke="#E8252F" stroke-width="6" stroke-linecap="round"/><g fill="#fff">${curls(8,6,174,9,0,315).replace(/cx="/g,'cx="-46+').replace(/cx="-46\+(-?[\d.]+)"/g,(m,x)=>`cx="${(-46+Number(x)).toFixed(1)}"`)}${curls(8,6,174,9,0,315).replace(/cx="(-?[\d.]+)"/g,(m,x)=>`cx="${(46+Number(x)).toFixed(1)}"`)}</g><circle cx="-46" cy="174" r="11" fill="#fff"/><circle cx="46" cy="174" r="11" fill="#fff"/><circle cx="-46" cy="174" r="15" fill="url(#g-sphere)"/><circle cx="46" cy="174" r="15" fill="url(#g-sphere)"/><circle cx="-46" cy="174" r="4" fill="#FF8FB1"/><circle cx="46" cy="174" r="4" fill="#FF8FB1"/>`; break;
+    case 'scarf': acc = `<path d="M-36 198 Q0 216 36 198 L38 214 Q0 234 -38 214Z" fill="url(#g-knit)"/><path d="M-37 205 Q0 222 37 205" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="6 4"/><path d="M14 214 L26 214 L30 246 L16 246Z" fill="url(#g-knit)"/><path d="M15 226 L28 226" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/><path d="M16 246 L16 252 M20 246 L20 252 M24 246 L24 252 M28 246 L28 252" stroke="#B8323A" stroke-width="2" stroke-linecap="round"/><path d="M-38 214 Q0 234 38 214" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2"/>`; break;
+    case 'beanie': acc = `<path d="M-47 136 Q-50 96 0 94 Q50 96 47 136Z" fill="url(#g-knit)"/><path d="M-47 136 Q-50 96 0 94 Q50 96 47 136Z" fill="url(#g-sphere)"/><path d="M-30 128 Q-30 106 -22 100 M-12 128 L-10 96 M8 128 L8 96 M26 128 Q28 106 22 100" stroke="#000" stroke-opacity=".12" stroke-width="2" fill="none"/><rect x="-50" y="126" width="100" height="16" rx="8" fill="#FAF7F0"/><rect x="-50" y="126" width="100" height="16" rx="8" fill="url(#g-cyl)"/><path d="M-30 134 l3-3 3 3-3 3z M-6 134 l3-3 3 3-3 3z M18 134 l3-3 3 3-3 3z" fill="#E8252F"/><circle cx="0" cy="88" r="12" fill="#FAF7F0"/><circle cx="0" cy="88" r="12" fill="url(#g-sphere)"/>`; break;
+    case 'rudolph': acc = `<circle cx="0" cy="180" r="12" fill="#FF3B3B" opacity=".35" class="rnose"/><circle cx="0" cy="180" r="7.5" fill="#E8252F"/><circle cx="0" cy="180" r="7.5" fill="url(#g-sphere)"/><circle cx="-2.5" cy="177" r="2" fill="#fff" opacity=".8"/>`; break;
+    case 'antlers': { const a = `<path d="M-24 120 Q-30 98 -40 80 M-34 94 Q-48 94 -54 84 M-38 86 Q-34 74 -28 68" stroke="#8A5A3B" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-24 120 Q-30 98 -40 80" stroke="#B07A50" stroke-width="2.5" fill="none" stroke-linecap="round"/>`; acc = `${a}<g transform="scale(-1 1)">${a}</g><g transform="translate(-36 86)"><ellipse cx="-5" cy="0" rx="6" ry="4" fill="#2E9B57" transform="rotate(-30)"/><ellipse cx="5" cy="0" rx="6" ry="4" fill="#2E9B57" transform="rotate(30)"/><circle cy="2" r="3" fill="#E8252F"/></g><circle cx="-22" cy="122" r="5" fill="url(#g-gold)"/><circle cx="22" cy="122" r="5" fill="url(#g-gold)"/>`; } break;
+    case 'cookie': { const g = x => `<g transform="translate(${x} 188)"><path d="M0 -8 L0 -2" stroke="url(#g-gold)" stroke-width="2"/><circle cy="1" r="4" fill="#C47A3F"/><path d="M-6 6 L6 6 L5 16 L2 16 L0 12 L-2 16 L-5 16Z M-8 6 L-3 9 M8 6 L3 9" fill="#C47A3F" stroke="#C47A3F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="9" r="1" fill="#fff"/><path d="M-4 14 Q0 12 4 14" stroke="#fff" stroke-width="1" fill="none"/></g>`; acc = g(-46) + g(46); } break;
+    case 'lights': { const cols = ['#FF4D5E','#FFC94D','#2FB8A6','#4C7DF0','#FF8FB1','#7FE07A','#FFC94D']; let b = ''; cols.forEach((c,i) => { const t = i/(cols.length-1), x = -50 + 100*t, y = 140 - 42*Math.sin(Math.PI*t) + 6; b += `<g class="bulb"><circle cx="${x.toFixed(1)}" cy="${(y+7).toFixed(1)}" r="8" fill="${c}" opacity=".35"/><ellipse cx="${x.toFixed(1)}" cy="${(y+7).toFixed(1)}" rx="4.2" ry="5.6" fill="${c}"/></g><rect x="${(x-2.5).toFixed(1)}" y="${(y-1).toFixed(1)}" width="5" height="4" rx="1" fill="#3A3F52"/>`; }); acc = `<path d="M-50 146 Q0 76 50 146" stroke="#2E5A3A" stroke-width="2.4" fill="none"/>${b}`; } break;
+  }
+  let fx = '';
+  switch (sk.fx){
+    case 'freckle': fx = `<g fill="#fff" opacity=".7"><circle cx="-30" cy="176" r="1.6"/><circle cx="-24" cy="179" r="1.3"/><circle cx="-33" cy="181" r="1.2"/><circle cx="30" cy="176" r="1.6"/><circle cx="24" cy="179" r="1.3"/><circle cx="33" cy="181" r="1.2"/></g>`; break;
+    case 'carrot': fx = `<path d="M-1 175 L22 181 L-1 184Z" fill="#FF8A2A"/><path d="M6 177 L7 182 M12 178.5 L13 182" stroke="#D9661A" stroke-width="1"/><g fill="#BFD9F2"><circle cx="-34" cy="140" r="1.6"/><circle cx="30" cy="136" r="1.4"/><circle cx="-38" cy="190" r="1.2"/></g>`; break;
+    case 'sparkle': fx = `<g fill="#fff" class="rnose"><path transform="translate(-30 140)" d="M0 -5 L1.4 -1.4 L5 0 L1.4 1.4 L0 5 L-1.4 1.4 L-5 0 L-1.4 -1.4Z"/><path transform="translate(32 190) scale(.7)" d="M0 -5 L1.4 -1.4 L5 0 L1.4 1.4 L0 5 L-1.4 1.4 L-5 0 L-1.4 -1.4Z"/></g>`; break;
   }
   const face = `
     <circle cx="-44" cy="172" r="9" fill="${skin}"/><circle cx="44" cy="172" r="9" fill="${skin}"/>
-    <circle cx="0" cy="165" r="44" fill="${skin}"/><circle cx="0" cy="165" r="44" fill="url(#g-sphere)"/>
+    <circle cx="0" cy="165" r="44" fill="${skin}"/><circle cx="0" cy="165" r="44" fill="url(#g-sphere)"/>${fx}
     <ellipse cx="-27" cy="184" rx="7" ry="4.5" fill="#FF8FA3" opacity=".55"/><ellipse cx="27" cy="184" rx="7" ry="4.5" fill="#FF8FA3" opacity=".55"/>
     <g class="eyes"><ellipse class="eye" cx="-16" cy="169" rx="5.2" ry="6.8" fill="#2A2F45"/><ellipse class="eye" cx="16" cy="169" rx="5.2" ry="6.8" fill="#2A2F45"/><circle cx="-14" cy="166" r="1.8" fill="#fff"/><circle cx="18" cy="166" r="1.8" fill="#fff"/></g>
     <path class="brows" d="M-22 155 Q-16 152 -10 155 M10 155 Q16 152 22 155" stroke="#2A2F45" stroke-opacity=".55" stroke-width="2.2" fill="none" stroke-linecap="round"/>
     <path class="mouth" d="M-8 188 Q0 196 8 188" stroke="#7A2E2E" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
   return {back, face, front, acc};
 }
-function headSwatch(look){ const p = headParts(look); return `<svg class="sw" viewBox="-62 84 124 124" aria-hidden="true">${p.back}${p.face}${p.front}${p.acc}</svg>`; }
+function headSwatch(look){ const p = headParts(look), big = byId(ACCS, look.acc).vb; return `<svg class="sw" viewBox="${typeof big === 'string' ? big : big ? '-80 36 160 180' : look.hair === 'afro' ? '-76 66 152 148' : look.hair === 'pomp' ? '-68 78 136 136' : '-62 84 124 124'}" aria-hidden="true">${p.back}${p.face}${p.front}${p.acc}</svg>`; }
 const MOUTH = {smile:'M-8 188 Q0 196 8 188', open:'M-7 186 Q0 201 7 186 Q0 190 -7 186Z', o:'M-4 189 a4 5 0 1 0 8 0 a4 5 0 1 0 -8 0', grin:'M-11 186 Q0 200 11 186Z'};
 let C = {};
 function buildCashier(){
@@ -1843,7 +1922,7 @@ const owns = (kind, o) => !o.cost || S.owned.includes(kind + ':' + o.id);
 function optTile(kind, o, selected, sw){
   const has = owns(kind, o);
   const st = selected ? '使用中' : has ? '點選使用' : (pending === kind+':'+o.id ? `再按一次花 ${o.cost} 分` : `★ ${o.cost}`);
-  return `<button class="opt${has ? '' : ' locked'}${pending === kind+':'+o.id ? ' confirm' : ''}" aria-pressed="${selected}" data-kind="${kind}" data-id="${o.id}">${sw}<span>${o.name}</span><span class="st${has ? '' : ' cost'}">${st}</span></button>`;
+  return `<button class="opt${has ? '' : ' locked'}${pending === kind+':'+o.id ? ' confirm' : ''}" aria-pressed="${selected}" data-kind="${kind}" data-id="${o.id}">${sw}${o.nw && !has ? '<span class="nw">NEW</span>' : ''}<span>${o.name}</span><span class="st${has ? '' : ' cost'}">${st}</span></button>`;
 }
 function renderCust(){
   $('#custPts').textContent = fmt(S.points);
@@ -1857,10 +1936,11 @@ function renderCust(){
     const mini = patch => headSwatch(Object.assign({}, L, patch));
     h += `<div class="sec"><h4>店員的名字 <small>會寫在名牌上</small></h4><div class="name-row"><input id="clerkName" maxlength="6" value="${esc(CLERK())}" aria-label="店員的名字"></div></div>`;
     h += `<div class="sec"><h4>髮型</h4><div class="opts">${HAIRS.map(o => optTile('hair', o, L.hair === o.id, mini({hair:o.id, acc:'none'}))).join('')}</div></div>`;
-    h += `<div class="sec"><h4>髮色</h4><div class="opts">${HAIRC.map(o => optTile('hairColor', o, L.hairColor === o.id, `<span class="sw round" style="background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.6), transparent 45%), ${o.c}"></span>`)).join('')}</div></div>`;
+    h += `<div class="sec"><h4>髮色</h4><div class="opts">${HAIRC.map(o => optTile('hairColor', o, L.hairColor === o.id, `<span class="sw round" style="background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.6), transparent 45%), ${o.css || o.c}"></span>`)).join('')}</div></div>`;
     h += `<div class="sec"><h4>制服</h4><div class="opts">${SHIRTS.map(o => optTile('shirt', o, L.shirt === o.id, `<span class="sw" style="background:linear-gradient(90deg, rgba(255,255,255,.3), transparent 40%, rgba(0,0,0,.2)), ${o.c}"></span>`)).join('')}</div></div>`;
-    h += `<div class="sec"><h4>配飾</h4><div class="opts">${ACCS.map(o => optTile('acc', o, L.acc === o.id, mini({acc:o.id}))).join('')}</div></div>`;
-    h += `<div class="sec"><h4>膚色</h4><div class="opts">${SKINS.map(o => optTile('skin', o, L.skin === o.id, `<span class="sw round" style="background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.6), transparent 45%), ${o.c}"></span>`)).join('')}</div></div>`;
+    h += `<div class="sec"><h4>聖誕配飾 <small>聖誕季新登場</small></h4><div class="opts">${ACCS.filter(o => o.xmas).map(o => optTile('acc', o, L.acc === o.id, mini({acc:o.id}))).join('')}</div></div>`;
+    h += `<div class="sec"><h4>配飾</h4><div class="opts">${ACCS.filter(o => !o.xmas).map(o => optTile('acc', o, L.acc === o.id, mini({acc:o.id}))).join('')}</div></div>`;
+    h += `<div class="sec"><h4>膚色</h4><div class="opts">${SKINS.map(o => optTile('skin', o, L.skin === o.id, `<span class="sw round" style="background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.6), transparent 45%), ${o.css || o.c}"></span>`)).join('')}</div></div>`;
   }
   $('#custBody').innerHTML = h;
   const cn = $('#catName');
