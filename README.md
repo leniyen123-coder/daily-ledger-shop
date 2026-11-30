@@ -9,3 +9,9 @@
 - 自訂：用積分換商店場景、店員造型，店名／店員／店貓名字可改
 
 資料只存在使用者自己的瀏覽器（localStorage）。
+
+## 課堂版
+
+`classroom/` 是 2026 年 11 月課堂報告時的版本，固定不再更新：https://leniyen123-coder.github.io/daily-ledger-shop/classroom/
+
+課堂版的存檔和正式版分開，兩邊的積分與帳本互不影響。正式版會持續更新。
